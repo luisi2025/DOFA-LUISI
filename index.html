@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis DOFA - luisi</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #1a365d;
+            --secondary-blue: #2c5282;
+            --light-blue: #4299e1;
+            --accent-orange: #ed8936;
+            --accent-gold: #d69e2e;
+            --gray-light: #f7fafc;
+            --gray-medium: #e2e8f0;
+            --gray-dark: #4a5568;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            
+            /* Colores para DOFA */
+            --debilidades-color: #e53e3e; /* Rojo */
+            --oportunidades-color: #38a169; /* Verde */
+            --fortalezas-color: #3182ce; /* Azul */
+            --amenazas-color: #d69e2e; /* Amarillo */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background-color: var(--gray-light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(26, 54, 93, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(26, 54, 93, 0.98);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand i {
+            color: var(--accent-gold);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            margin: 0 0.5rem;
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: width 0.4s ease;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header .subtitle {
+            font-size: 20px;
+            font-weight: 300;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Section Styles */
+        .section-padding {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            transition: all 0.5s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        /* DOFA Matrix Section */
+        .dofa-section {
+            background-color: var(--gray-light);
+        }
+
+        .dofa-matrix {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .dofa-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dofa-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .dofa-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .dofa-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .dofa-card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .dofa-card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            transition: all 0.5s ease;
+        }
+
+        .dofa-card:hover .dofa-card-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .dofa-card-icon i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .dofa-card-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .dofa-card-content {
+            flex-grow: 1;
+        }
+
+        .dofa-card-content ol {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+            counter-reset: dofa-counter;
+        }
+
+        .dofa-card-content li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            counter-increment: dofa-counter;
+        }
+
+        .dofa-card-content li::before {
+            content: counter(dofa-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .dofa-card-content li:hover {
+            transform: translateX(5px);
+        }
+
+        .dofa-card-content li:hover::before {
+            transform: scale(1.2);
+        }
+
+        /* Debilidades Card - Rojo */
+        .debilidades-card::before {
+            background: linear-gradient(90deg, var(--debilidades-color), #c53030);
+        }
+
+        .debilidades-card .dofa-card-icon {
+            background: linear-gradient(135deg, var(--debilidades-color), #c53030);
+        }
+
+        .debilidades-card .dofa-card-title {
+            color: var(--debilidades-color);
+        }
+
+        .debilidades-card .dofa-card-content li::before {
+            background-color: var(--debilidades-color);
+        }
+
+        /* Oportunidades Card - Verde */
+        .oportunidades-card::before {
+            background: linear-gradient(90deg, var(--oportunidades-color), #2f855a);
+        }
+
+        .oportunidades-card .dofa-card-icon {
+            background: linear-gradient(135deg, var(--oportunidades-color), #2f855a);
+        }
+
+        .oportunidades-card .dofa-card-title {
+            color: var(--oportunidades-color);
+        }
+
+        .oportunidades-card .dofa-card-content li::before {
+            background-color: var(--oportunidades-color);
+        }
+
+        /* Fortalezas Card - Azul */
+        .fortalezas-card::before {
+            background: linear-gradient(90deg, var(--fortalezas-color), #2c5282);
+        }
+
+        .fortalezas-card .dofa-card-icon {
+            background: linear-gradient(135deg, var(--fortalezas-color), #2c5282);
+        }
+
+        .fortalezas-card .dofa-card-title {
+            color: var(--fortalezas-color);
+        }
+
+        .fortalezas-card .dofa-card-content li::before {
+            background-color: var(--fortalezas-color);
+        }
+
+        /* Amenazas Card - Amarillo */
+        .amenazas-card::before {
+            background: linear-gradient(90deg, var(--amenazas-color), #b7791f);
+        }
+
+        .amenazas-card .dofa-card-icon {
+            background: linear-gradient(135deg, var(--amenazas-color), #b7791f);
+        }
+
+        .amenazas-card .dofa-card-title {
+            color: var(--amenazas-color);
+        }
+
+        .amenazas-card .dofa-card-content li::before {
+            background-color: var(--amenazas-color);
+        }
+
+        /* Cross Variables Section */
+        .cross-variables-section {
+            background-color: white;
+        }
+
+        .cross-variables-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .cross-variable-card {
+            background: var(--gray-light);
+            border-radius: 15px;
+            padding: 25px;
+            transition: all 0.4s ease;
+            border-left: 4px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cross-variable-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: width 0.4s ease;
+            z-index: 1;
+        }
+
+        .cross-variable-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .cross-variable-card:hover::before {
+            width: 100%;
+        }
+
+        .cross-variable-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cross-variable-card ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cross-variable-card li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .cross-variable-card li:hover {
+            transform: translateX(5px);
+        }
+
+        .cross-variable-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .cross-variable-card li:hover::before {
+            transform: scale(1.5);
+        }
+
+        /* FO Card - Fortalezas + Oportunidades */
+        .fo-card {
+            border-left-color: var(--fortalezas-color);
+        }
+
+        .fo-card h3 {
+            color: var(--fortalezas-color);
+        }
+
+        .fo-card li::before {
+            background-color: var(--fortalezas-color);
+        }
+
+        /* DO Card - Debilidades + Oportunidades */
+        .do-card {
+            border-left-color: var(--oportunidades-color);
+        }
+
+        .do-card h3 {
+            color: var(--oportunidades-color);
+        }
+
+        .do-card li::before {
+            background-color: var(--oportunidades-color);
+        }
+
+        /* FA Card - Fortalezas + Amenazas */
+        .fa-card {
+            border-left-color: var(--amenazas-color);
+        }
+
+        .fa-card h3 {
+            color: var(--amenazas-color);
+        }
+
+        .fa-card li::before {
+            background-color: var(--amenazas-color);
+        }
+
+        /* DA Card - Debilidades + Amenazas */
+        .da-card {
+            border-left-color: var(--debilidades-color);
+        }
+
+        .da-card h3 {
+            color: var(--debilidades-color);
+        }
+
+        .da-card li::before {
+            background-color: var(--debilidades-color);
+        }
+
+        /* Action Plan Section */
+        .action-plan-section {
+            background-color: var(--gray-light);
+        }
+
+        .action-plan-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-top: 40px;
+        }
+
+        .action-plan-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .action-plan-table th {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .action-plan-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--gray-medium);
+        }
+
+        .action-plan-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .action-plan-table tr:hover {
+            background-color: rgba(66, 153, 225, 0.05);
+        }
+
+        .action-plan-table tr {
+            transition: all 0.3s ease;
+        }
+
+        /* Objectives Section */
+        .objectives-card {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .objectives-card h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+        }
+
+        .objectives-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .objectives-card li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+        }
+
+        .objectives-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-gold);
+        }
+
+        /* Bibliography Section */
+        .bibliography-section {
+            background-color: white;
+        }
+
+        .bibliography-card {
+            background: var(--gray-light);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .bibliography-card h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--primary-blue);
+        }
+
+        .bibliography-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .bibliography-card li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .bibliography-card li:hover {
+            transform: translateX(5px);
+        }
+
+        .bibliography-card li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+        }
+
+        /* Final Reflection */
+        .reflection-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: white;
+            padding: 80px 0;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reflection-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none"/><path d="M0,0 L100,100 M0,100 L100,0" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 100px; }
+        }
+
+        .reflection-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reflection-content h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .reflection-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+        }
+
+        .reflection-content p {
+            font-size: 20px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                margin-top: 70px;
+                padding: 80px 0 60px;
+            }
+
+            .header h1 {
+                font-size: 36px;
+            }
+
+            .header .subtitle {
+                font-size: 18px;
+            }
+
+            .dofa-matrix {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .dofa-card {
+                padding: 20px;
+            }
+
+            .dofa-card-icon {
+                width: 50px;
+                height: 50px;
+            }
+
+            .dofa-card-icon i {
+                font-size: 24px;
+            }
+
+            .dofa-card-title {
+                font-size: 20px;
+            }
+
+            .action-plan-table {
+                font-size: 14px;
+            }
+
+            .action-plan-table th,
+            .action-plan-table td {
+                padding: 10px;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-chart-line"></i>
+                Lsoftware DOFA
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#intro">Introducción</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#problematica">Problemática</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#justificacion">Justificación</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#objetivos">Objetivos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dofa">Matriz DOFA</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cruce">Cruce de Variables</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#plan">Plan de Acción</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bibliografia">Bibliografía</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>Análisis DOFA</h1>
+            <p class="subtitle">Experiencia como Estudiante en la Modalidad Abierta y a Distancia</p>
+        </div>
+    </header>
+
+    <!-- Introduction Section -->
+    <section class="section-padding" id="intro">
+        <div class="container">
+            <div class="content-card" data-aos="fade-up" data-aos-duration="1000">
+                <h2 class="section-title">INTRODUCCIÓN</h2>
+                <p>El propósito es analizar mi experiencia académica dentro de esta modalidad mediante la aplicación de la matriz DOFA, con el fin de identificar los factores internos y externos que influyen en mi proceso de formación. A través de este análisis se busca proponer estrategias que fortalezcan mi rendimiento académico, mi organización personal y mi adaptación a los desafíos propios del estudio autónomo mediado por las tecnologías de la información y la comunicación. Este trabajo constituye una oportunidad para reflexionar sobre mi desempeño académico y proyectar acciones de mejoramiento continuo que contribuyan al cumplimiento de mis objetivos profesionales.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Description Section -->
+    <section class="section-padding" style="background-color: var(--gray-light);" id="problematica">
+        <div class="container">
+            <div class="content-card" data-aos="fade-up" data-aos-duration="1000">
+                <h2 class="section-title">DESCRIPCIÓN DE LA PROBLEMÁTICA</h2>
+                <p>Como estudiante de la universidad abierta y a distancia de la universidad de Cartagena en el centro tutorial Mompox he enfrentado diversas dificultades que han influido en el desarrollo de mi proceso académico. En primer lugar, el hecho de residir en un municipio alejado representa una limitación debido a los problemas como las lluvias, estados de las vías, e inseguridad.</p>
+                <p>Por otra parte, aunque la modalidad ofrece flexibilidad en el estudio he tenido dificultades con el manejo del tiempo considerando que mi tipo de aprendizaje amerita tomar mas tiempo para la comprensión profunda de los contenidos académicos lo que en ocasiones genera la sensación de desmotivación cuando algunos temas no se comprenden con facilidad. Así mismo, aunque la universidad ofrece recursos tecnológicos como bibliotecas virtuales y un gran recurso de bases de datos del conocimiento. En algunos momentos se hace necesario fortalecer con laboratorios prácticos donde el estudiante pierda el miedo a equivocarse y aclare por completo sus dudad teniendo en cuenta los tipos de aprendizaje.</p>
+                <p>Estas condiciones evidencian la necesidad de implementar estrategias que fortalezcan el acompañamiento académico y la organización del tiempo y el uso adecuado y eficiente de las herramientas tecnológicas para mejorar el rendimiento académico.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Justification Section -->
+    <section class="section-padding" id="justificacion">
+        <div class="container">
+            <div class="content-card" data-aos="fade-up" data-aos-duration="1000">
+                <h2 class="section-title">JUSTIFICACIÓN</h2>
+                <p>La presente elaboración de la actividad (DOFA) se justifica en la necesidad de fortalecer el proceso formativo en esta modalidad en la universidad de Cartagena – centro tutorial Mompox. Esta modalidad educativa ofrece oportunidades significativas de acceso a la educación superior para estudiantes que por razones geográficas, laborales o personales no puedan asistir a una modalidad presencial. También es importante mencionar los desafíos que se deben identificar y ser atendidos de manera conjunta para garantizar el éxito académico y bajar la tasa de deserción.</p>
+                <p>A través del análisis DOFA se busca conocer de manera puntual las fortalezas, oportunidades, debilidades y amenazas que influyen en mi formación académica como estudiante del programa de ingeniería de software. Conocer estos elementos permiten elaborar estrategias dirigidas a optimizar el proceso de aprendizaje autónomo, el manejo del tiempo, el aprovechamiento de los recursos tecnológicos e institucionales y desarrollo de competencias profesionales.</p>
+                <p>Este trabajo es importante porque promueve la reflexión crítica y la autorregulación académica fundamentales para el buen desempeño académico de esta modalidad. Por otro lado, ayuda a desarrollar propuestas que fortalezcan la calidad educativa y acompañamiento académico, favoreciendo el desarrollo integral del estudiante. Finalmente, este análisis permitirá promover un plan estratégico que aporte al mejoramiento continuo del proceso formativo y este acorde a los retos actuales de la educación mediada por la tecnología.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objectives Section -->
+    <section class="section-padding" style="background-color: var(--gray-light);" id="objetivos">
+        <div class="container">
+            <div class="content-card" data-aos="fade-up" data-aos-duration="1000">
+                <h2 class="section-title">OBJETIVOS</h2>
+                
+                <h3>OBJETIVO GENERAL</h3>
+                <p>Analizar mi experiencia académica en la modalidad abierta y a distancia de la universidad de Cartagena mediante la aplicación de la matriz DOFA, con el fin de identificar estrategias que fortalezcan mi proceso de formación como estudiante del programa de ingeniería de software.</p>
+                
+                <div class="objectives-card">
+                    <h3>OBJETIVOS ESPECÍFICOS</h3>
+                    <ul>
+                        <li>Identificar las fortalezas y debilidades personales que influyen en mi desempeño académico en la modalidad a distancia.</li>
+                        <li>Reconocer las oportunidades y amenazas externas que afectan mi proceso formativo.</li>
+                        <li>Realizar el cruce de variables de la matriz DOFA (FO, DO, FA, DA) para proponer estrategias de mejoramiento académico.</li>
+                        <li>Diseñar un plan de acción que contribuya al fortalecimiento de mis hábitos de estudio, gestión del tiempo y aprovechamiento de recursos institucionales.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DOFA Matrix Section -->
+    <section class="section-padding dofa-section" id="dofa">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="section-title">MATRIZ DOFA</h2>
+            </div>
+            
+            <div class="dofa-matrix">
+                <!-- Fortalezas Card -->
+                <div class="dofa-card fortalezas-card" data-aos="fade-right" data-aos-duration="800">
+                    <div class="dofa-card-header">
+                        <div class="dofa-card-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="dofa-card-title">FORTALEZAS</h3>
+                    </div>
+                    <div class="dofa-card-content">
+                        <ol>
+                            <li>Responsable con el estudio</li>
+                            <li>Buen manejo de herramientas digitales</li>
+                            <li>Resiliencia ante dificultades académicas</li>
+                            <li>Capacidad de trabajo en equipo</li>
+                            <li>Interés por aprender y mejorar</li>
+                            <li>Diciplina en los hábitos de estudio</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <!-- Debilidades Card -->
+                <div class="dofa-card debilidades-card" data-aos="fade-left" data-aos-duration="800">
+                    <div class="dofa-card-header">
+                        <div class="dofa-card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3 class="dofa-card-title">DEBILIDADES</h3>
+                    </div>
+                    <div class="dofa-card-content">
+                        <ol>
+                            <li>Desmotivación cuando no comprendo algunas cosas</li>
+                            <li>Mala gestión del tiempo</li>
+                            <li>Mi aprendizaje reflexivo requiere más tiempo para asimilar contenidos</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <!-- Oportunidades Card -->
+                <div class="dofa-card oportunidades-card" data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
+                    <div class="dofa-card-header">
+                        <div class="dofa-card-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="dofa-card-title">OPORTUNIDADES</h3>
+                    </div>
+                    <div class="dofa-card-content">
+                        <ol>
+                            <li>Recursos tecnológicos de la universidad (bd, biblioteca)</li>
+                            <li>Participación en el semillero de robótica</li>
+                            <li>Apoyo académico (tutorías)</li>
+                            <li>Cursos gratuitos para complementar conocimientos</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <!-- Amenazas Card -->
+                <div class="dofa-card amenazas-card" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+                    <div class="dofa-card-header">
+                        <div class="dofa-card-icon">
+                            <i class="fas fa-cloud-rain"></i>
+                        </div>
+                        <h3 class="dofa-card-title">AMENAZAS</h3>
+                    </div>
+                    <div class="dofa-card-content">
+                        <ol>
+                            <li>Residir lejos de la universidad (otro municipio)</li>
+                            <li>Mal estado de la carretera en algunos tramos</li>
+                            <li>Inseguridad social</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cross Variables Section -->
+    <section class="section-padding cross-variables-section" id="cruce">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="section-title">CRUCE DE VARIABLES</h2>
+            </div>
+            
+            <div class="cross-variables-container">
+                <!-- FO Card - Fortalezas + Oportunidades -->
+                <div class="cross-variable-card fo-card" data-aos="zoom-in" data-aos-duration="800">
+                    <h3><i class="fas fa-arrow-up"></i> Estrategias FO (Fortalezas + Oportunidades)</h3>
+                    <ul>
+                        <li>Aprovechar mi buen manejo de herramientas digitales para participar activamente en cursos gratuitos para fortalecer el conocimiento</li>
+                        <li>Usar mi disciplina y responsabilidad académica para aprovechar los recursos tecnológicos de la universidad como bases de datos y bibliotecas</li>
+                        <li>Integrar mis habilidades de trabajo en equipo con la participación en el semillero de robótica para fortalecer conocimientos prácticos relacionados con mi programa</li>
+                    </ul>
+                </div>
+                
+                <!-- DO Card - Debilidades + Oportunidades -->
+                <div class="cross-variable-card do-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="100">
+                    <h3><i class="fas fa-arrow-right"></i> Estrategias DO (Debilidades + Oportunidades)</h3>
+                    <ul>
+                        <li>Utilizar las tutorías académicas para aclarar dudas cuando no comprenda algunos temas y evitar la desmotivación</li>
+                        <li>Participar en cursos gratuitos externos para reforzar temas que se me dificultan aprender rápidamente</li>
+                        <li>Implementar herramientas tecnológicas que me ayuden a organizar los tiempos y cumplir con las actividades académicas</li>
+                    </ul>
+                </div>
+                
+                <!-- FA Card - Fortalezas + Amenazas -->
+                <div class="cross-variable-card fa-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="200">
+                    <h3><i class="fas fa-arrow-down"></i> Estrategias FA (Fortalezas + Amenazas)</h3>
+                    <ul>
+                        <li>Aprovechar mi disciplina y responsabilidad académica para cumplir con el estudio autónomo cuando no pueda asistir al centro tutorial por la distancia o mal estado de las vías</li>
+                        <li>Utilizar mis habilidades digitales para estudiar desde casa y reducir el impacto de factores externos como la inseguridad o problemas de transporte</li>
+                        <li>Apoyarme en mi resiliencia personal para mantener la motivación y continuar con mis estudios a pesar de las dificultades externas</li>
+                    </ul>
+                </div>
+                
+                <!-- DA Card - Debilidades + Amenazas -->
+                <div class="cross-variable-card da-card" data-aos="zoom-in" data-aos-duration="800" data-aos-delay="300">
+                    <h3><i class="fas fa-arrow-left"></i> Estrategias DA (Debilidades + Amenazas)</h3>
+                    <ul>
+                        <li>Crear un horario de estudio flexible para evitar atrasos académicos causados por mi mala gestión del tiempo y las dificultades de transporte</li>
+                        <li>Organizar sesiones de estudio en casa para evitar la desmotivación cuando no pueda asistir presencialmente al centro tutorial</li>
+                        <li>Fortalecer mi plan de estudio semanal para reducir el impacto de factores externos como problemas de movilidad o desplazamiento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Action Plan Section -->
+    <section class="section-padding action-plan-section" id="plan">
+        <div class="container">
+            <div class="text-center" data-aos="fade-up" data-aos-duration="800">
+                <h2 class="section-title">PLAN DE ACCIÓN</h2>
+            </div>
+            
+            <div class="action-plan-table" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Estrategia</th>
+                            <th>Actividad</th>
+                            <th>Responsable</th>
+                            <th>Tiempo</th>
+                            <th>Recursos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mejorar comprensión de temas difíciles (DO)</td>
+                            <td>Asistir a tutorías académicas y solicitar apoyo cuando sea necesario</td>
+                            <td>Estudiante</td>
+                            <td>Semanal</td>
+                            <td>Tutorías virtuales UdeC</td>
+                        </tr>
+                        <tr>
+                            <td>Optimizar gestión del tiempo (DO/DA)</td>
+                            <td>Crear un plan de estudio semanal y usar agenda</td>
+                            <td>Estudiante</td>
+                            <td>Diario</td>
+                            <td>Calendar / Agenda</td>
+                        </tr>
+                        <tr>
+                            <td>Fortalecer aprendizaje autónomo (FO/FA)</td>
+                            <td>Realizar cursos virtuales complementarios</td>
+                            <td>Estudiante</td>
+                            <td>Continuo</td>
+                            <td>Coursera, SENA, YouTube educativo</td>
+                        </tr>
+                        <tr>
+                            <td>Reducir impacto de problemas de transporte (FA/DA)</td>
+                            <td>Estudiar desde casa usando recursos digitales</td>
+                            <td>Estudiante</td>
+                            <td>Continuo</td>
+                            <td>Plataforma UdeC y Programas en linea</td>
+                        </tr>
+                        <tr>
+                            <td>Mantener motivación académica (FO/DO)</td>
+                            <td>Participar en semillero de robótica y grupos de estudio</td>
+                            <td>Estudiante</td>
+                            <td>Quincenal</td>
+                            <td>Semillero UdeC</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bibliography Section -->
+    <section class="section-padding bibliography-section" id="bibliografia">
+        <div class="container">
+            <div class="content-card" data-aos="fade-up" data-aos-duration="1000">
+                <h2 class="section-title">BIBLIOGRAFÍA</h2>
+                <div class="bibliography-card">
+                    <ul>
+                        <li>Escribd: https://es.scribd.com/document/461281480/matriz-dofa</li>
+                        <li>Negocios y empresas: Matriz DOFA? | Qué es y cómo hacer un análisis FODA en tu empresa</li>
+                        <li>Rem: Guía completa para realizar un análisis DOFA efectivo – REM Media Consulting</li>
+                        <li>Enciclopedia Humanidades: https://humanidades.com/analisis-foda/</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Reflection Section -->
+    <section class="reflection-section">
+        <div class="container">
+            <div class="reflection-content" data-aos="fade-up" data-aos-duration="1000">
+                <h2>REFLEXIÓN FINAL</h2>
+                <p>El análisis DOFA me ha permitido identificar claramente mis fortalezas, debilidades, oportunidades y amenazas en mi proceso formativo. Las estrategias propuestas me ayudarán a superar los desafíos académicos y aprovechar al máximo los recursos disponibles. Con disciplina, resiliencia y el uso adecuado de la tecnología, estoy seguro de que podré alcanzar mis objetivos académicos y profesionales en la modalidad de educación a distancia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Análisis DOFA | Desarrollado por Luisi Castro - Universidad de Cartagena</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 800,
+            easing: 'ease-out-cubic'
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Cerrar el menú móvil si está abierto
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse.classList.contains('show')) {
+                        const bsCollapse = new bootstrap.Collapse(navbarCollapse);
+                        bsCollapse.hide();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
